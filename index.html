@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Teju ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop muted>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+    <button id="musicToggle">Pause Music ⏸️</button>
+
+    <section class="hero">
+        <video autoplay muted loop id="heroVideo">
+            <source src="v1.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+        <div class="floating-hearts" id="heartContainer"></div>
+        <div class="content">
+            <h1>Happy Valentine’s Day, Teju ❤️</h1>
+            <p>For my beautiful Tejashree</p>
+            <button class="btn" onclick="startExperience()">Click for a Surprise</button>
+        </div>
+    </section>
+
+    <section id="message" class="message-section">
+        <div class="card">
+            <h2 id="typing-text"></h2>
+            <p class="signature">— Samarth</p>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2>Our Magical Moments</h2>
+        <div class="grid">
+            <div class="photo-slot"><img src="img1.jpg" alt="Beach Feet" onclick="zoomImg(this)"></div>
+            <div class="photo-slot"><img src="img2.jpg" alt="Blue Saree" onclick="zoomImg(this)"></div>
+            <div class="photo-slot"><img src="img3.jpg" alt="Sunset View" onclick="zoomImg(this)"></div>
+            <div class="photo-slot"><img src="img4.jpg" alt="Hilltop White Shirt" onclick="zoomImg(this)"></div>
+            <div class="photo-slot"><img src="img5.jpg" alt="Purple Saree" onclick="zoomImg(this)"></div>
+            <div class="photo-slot"><img src="img6.jpg" alt="Couple with Flowers" onclick="zoomImg(this)"></div>
+            <div class="photo-slot"><img src="img7.jpg" alt="Hand-drawn Sketch" onclick="zoomImg(this)"></div>
+                        <div class="photo-slot"><img src="img8.jpg" alt="Hand-drawn Sketch" onclick="zoomImg(this)"></div>
+
+        </div>
+    </section>
+
+    <div id="lightbox" onclick="closeZoom()">
+        <span class="close-btn">&times;</span>
+        <img id="zoom-img">
+    </div>
+
+    <section class="interactive">
+        <div class="question-box">
+            <h2 id="question-title">Teju, do you love me?</h2>
+            <div class="btn-group">
+                <button id="yesBtn" class="btn">Yes ❤️</button>
+                <button id="noBtn" class="btn">No 😅</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with ❤️ by Samarth for Teju</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
