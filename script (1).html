@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangvastra Sarees</title>
+
+<style>
+:root {
+    --bg: #f4f6fb;
+    --text: #121622;
+    --surface: #ffffff;
+    --card-border: #dbe2f0;
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --accent: #b45309;
+    --accent-2: #d97706;
+    --nav-bg: #3f1d1d;
+    --footer-bg: #2b1212;
+    --price: #0f9d58;
+}
+
+body.dark {
+    --bg: #0f131d;
+    --text: #edf2ff;
+    --surface: #161f30;
+    --card-border: #2b3b5a;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    --accent: #f59e0b;
+    --accent-2: #f97316;
+    --nav-bg: #111827;
+    --footer-bg: #090f1a;
+    --price: #8bffa8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at 10% 0%, rgba(245, 158, 11, 0.15), transparent 42%), var(--bg);
+    color: var(--text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1, h2 {
+    color: var(--text);
+    letter-spacing: 0.3px;
+}
+
+.topbar {
+    max-width: 1320px;
+    margin: 24px auto 16px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand-title {
+    margin: 0;
+    text-align: left;
+    font-size: clamp(1.35rem, 1rem + 1vw, 2rem);
+}
+
+.brand-tagline {
+    margin: 6px 0 0;
+    color: color-mix(in srgb, var(--text) 70%, transparent);
+    font-size: 0.96rem;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 24px;
+    padding: 9px 14px;
+    min-width: 132px;
+    justify-content: center;
+    border: none;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.theme-toggle .sun-icon {
+    display: none;
+}
+
+body.dark .theme-toggle .sun-icon {
+    display: inline;
+}
+
+body.dark .theme-toggle .moon-icon {
+    display: none;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 1320px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+#searchBar {
+    width: min(100%, 500px);
+    padding: 12px 18px;
+    border-radius: 28px;
+    border: 1px solid var(--card-border);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+#searchBar:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
+}
+
+.container {
+    margin: 24px auto 0;
+    max-width: 1320px;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin: 42px 0 10px;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+}
+
+.saree-grid {
+    display: flex;
+    margin: 8px 0 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.box1 {
+    width: 250px;
+    border: 1px solid var(--card-border);
+    text-align: center;
+    padding: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 14px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.box1:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--card-border));
+}
+
+.box1 img {
+    height: 260px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.box1 p {
+    margin: 10px 0 8px;
+    font-weight: 600;
+}
+
+.box1 h4 {
+    margin: 0 0 12px;
+    color: var(--price);
+}
+
+button {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+button:hover {
+    filter: brightness(1.06);
+}
+
+.footer {
+    background-color: var(--footer-bg);
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 26px;
+    font-size: 1.02rem;
+    color: white;
+    margin-top: 56px;
+}
+
+.footer div {
+    width: 22%;
+    min-width: 200px;
+}
+
+@media (max-width: 680px) {
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .brand-title, .brand-tagline {
+        text-align: center;
+    }
+
+    .theme-toggle {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+    <div>
+        <h1 class="brand-title">Rangvastra Sarees</h1>
+        <p class="brand-tagline">Indian Saree & Blouse Collection • Handloom • Bridal • Festive</p>
+    </div>
+    <button id="toggle_button" class="theme-toggle" onclick="toggleMode()" aria-label="Toggle color theme" type="button">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.8 14.1a8.6 8.6 0 1 1-10.9-10.9 7.5 7.5 0 1 0 10.9 10.9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5V5.3M12 18.7V21.5M21.5 12H18.7M5.3 12H2.5M18.8 5.2 16.8 7.2M7.2 16.8 5.2 18.8M18.8 18.8 16.8 16.8M7.2 7.2 5.2 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span id="toggle_label">Dark</span>
+    </button>
+</header>
+
+<nav>
+    <input type="text" id="searchBar" placeholder="Search sarees by weave, style, color, or occasion">
+</nav>
+
+<div class="container">
+    <h2 class="section-title">Banarasi Silk Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="banarasi saree1.jfif" alt="Banarasi zari silk saree"><p>Royal Banarasi Zari</p><h4>₹5,990</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="banarasi saree2.jfif" alt="Maroon bridal banarasi saree"><p>Maroon Bridal Banarasi</p><h4>₹7,490</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Kanjivaram Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="kanji saree 1.jfif" alt="Green kanjivaram saree"><p>Emerald Kanjivaram Silk</p><h4>₹8,290</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="kanji saree2.jfif" alt="Purple kanjivaram saree"><p>Purple Temple Kanjivaram</p><h4>₹8,990</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Paithani Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="paithani1.jfif" alt="Mustard paithani saree"><p>Peacock Paithani</p><h4>₹6,850</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="paithani2.jfif" alt="Pink paithani saree"><p>Lotus Paithani Classic</p><h4>₹7,150</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Bandhani Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="bandhani.jfif" alt="Red bandhani saree"><p>Rajasthani Red Bandhani</p><h4>₹3,290</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="bandhani2.jfif" alt="Yellow green bandhani saree"><p>Festive Bandhej Glow</p><h4>₹2,980</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Chanderi Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="chanderi1.jfif" alt="Pastel chanderi saree"><p>Pastel Chanderi Elegance</p><h4>₹4,250</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="chanderi2.jfif" alt="Offwhite chanderi saree"><p>Ivory Chanderi Bloom</p><h4>₹4,490</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Organza Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="organza1.jfif" alt="Blue organza saree"><p>Powder Blue Organza</p><h4>₹3,790</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="oranganza2.jfif" alt="Peach organza saree"><p>Peach Evening Organza</p><h4>₹3,990</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Cotton & Linen Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="checks1.jfif" alt="Cotton handloom saree"><p>Handloom Cotton Checks</p><h4>₹2,250</h4><button>ADD TO CART</button></div>
+     <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="linen.jfif" alt="Linen temple border saree"><p>Linen Temple Border</p><h4>₹2,590</h4><button>ADD TO CART</button></div>
+    </div>
+
+    <h2 class="section-title">Georgette & Chiffon Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="midnight.jfif" alt="Georgette partywear saree"><p>Midnight Georgette Glam</p><h4>₹3,150</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="ombre.jfif" alt="Ombre chiffon saree"><p>Ombre Chiffon Drape</p><h4>₹2,890</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Bridal Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="heritage.jfif" alt="Red bridal saree"><p>Heritage Bridal Red</p><h4>₹12,990</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="gold.jfif" alt="Gold bridal saree"><p>Royal Gold Bridal</p><h4>₹14,250</h4><button>ADD TO CART</button></div>
+         <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Festive & Partywear Sarees</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror.jfif" alt="Mirror work festive saree"><p>Mirror Work Festive</p><h4>₹4,650</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="designer.jfif" alt="Designer partywear saree"><p>Designer Evening Saree</p><h4>₹5,450</h4><button>ADD TO CART</button></div>
+    </div>
+    </div>
+
+    <h2 class="section-title">Designer Blouses</h2>
+    <div class="saree-grid">
+        <div class="box1"><img src="zari blouse.jfif" alt="Designer silk blouse"><p>Zari Work Silk Blouse</p><h4>₹1,790</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="mirror blouse.jfif" alt="Mirror work blouse"><p>Mirror Work Party Blouse</p><h4>₹1,990</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="cotton blouse.jfif" alt="Cotton printed blouse"><p>Cotton Printed Blouse</p><h4>₹1,290</h4><button>ADD TO CART</button></div>
+        <div class="box1"><img src="bride blouse.jfif" alt="Bridal embroidery blouse"><p>Bridal Embroidery Blouse</p><h4>₹2,590</h4><button>ADD TO CART</button></div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer">
+        <div>
+            <h4>Phone</h4>
+            <p>+91 98817 53318</p>
+        </div>
+        <div>
+            <h4>Address</h4>
+            <p>Rangvastra Sarees, S.V. Road, Andheri West, Mumbai - 400058, India</p>
+        </div>
+        <div>
+            <h4>Email</h4>
+            <p>care@rangvastrasarees.in</p>
+        </div>
+        <div>
+            <h4>About Us</h4>
+            <p>We curate Indian sarees across all major categories, from handloom classics to bridal couture, with modern styling and trusted quality.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

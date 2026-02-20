@@ -1,0 +1,328 @@
+PART A)
+1)primary key is a unique key which is used in table.
+  primary key should not be null, primary key it will not take duplicates values.
+
+2)Foreign Key is used for connect table with another table.
+it will give the references to one table to another table through the reference it will connect the two table.
+
+3)Where-where is used for collet the rows
+  Having- having is used for collect groups 
+
+4)Group by - group by is used for count the same values from the column. it will count the items in a group. 
+             in a group by after group by you should always use having clause
+
+
+5)Constraints
+  NOT NULL
+  DEFAULT
+  UNIQUE
+  CHECK
+  
+
+6)LIMIT-Limit clause is used for to give the limit in a table
+        for ex- in a table if i use limit 3 to 6 then it will count only 3,4,5,6.
+
+7)Offset- if we use offset 2 and limit 4 then it will skip the first two and it will show from 3 number until 4 number limits.
+
+8)Aggregate functions
+  COUNT-it is used fro count the items from table
+  AVG- it is used for give avg values from table
+  MIN-it is used for  give the lowest values
+  MAX-it is used for  give the highest values
+
+9)
+
+
+
+10)  =  - used for the exact match
+   like - used for pattern based 
+
+
+11)B
+
+12)B
+
+13)C
+
+14)C
+
+15)A
+
+
+
+
+
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 38
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show database
+    -> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database
+show database' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| bank_loan          |
+| collegedb          |
+| foodappdel         |
+| hospmangsys        |
+| information_schema |
+| librarydb          |
+| mysql              |
+| onlinecourse       |
+| performance_schema |
+| schooldb           |
+| seven              |
+| shop               |
+| student            |
+| sys                |
++--------------------+
+14 rows in set (0.01 sec)
+
+mysql> use seven;
+Database changed
+mysql> CREATE TABLE STUD (STUD_ID INT, STUD_NAME VARCHAR(20), COURSE VARCHAR(20), MARKS INT, CITY VARCAHR(20));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VARCAHR(20))' at line 1
+mysql> CREATE TABLE STUD (STUD_ID INT, STUD_NAME VARCHAR(20), COURSE VARCHAR(20), MARKS INT, CITY VARCHAR(20));
+ERROR 1050 (42S01): Table 'stud' already exists
+mysql> CREATE TABLE STUD1 (STUD_ID INT, STUD_NAME VARCHAR(20), COURSE VARCHAR(20), MARKS INT, CITY VARCHAR(20));
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> CREATE TABLE STUD1 (STUD_ID INT, STUD_NAME VARCHAR(20), COURSE VARCHAR(20), MARKS INT, CITY VARCHAR(20));
+ERROR 1050 (42S01): Table 'stud1' already exists
+mysql> INSERT INTO STUD1 (STUD_ID,STUD_NAME, COURSE, MARKS,CITY) VAIUES(1,'AMAN','SQL',78,'MUMBAI');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VAIUES(1,'AMAN','SQL',78,'MUMBAI')' at line 1
+mysql> INSERT INTO STUD1 VAIUES(1,'AMAN','SQL',78,'MUMBAI');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VAIUES(1,'AMAN','SQL',78,'MUMBAI')' at line 1
+mysql> INSERT INTO STUD1 VALUES(1,'AMAN','SQL',78,'MUMBAI');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO STUD1 VALUES(2,'RIYA','PYTHON',85,'DELHI');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO STUD1 VALUES(3,'NEHA','SQL',92,'PUNE');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> INSERT INTO STUD1 VALUES(4,'ARJUN','PYTHON',65,'MUMBAI');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> INSERT INTO STUD1 VALUES(5,'SANYA','SQL',85,'CHENNAI');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM STUD1;
++---------+-----------+--------+-------+---------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY    |
++---------+-----------+--------+-------+---------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI  |
+|       2 | RIYA      | PYTHON |    85 | DELHI   |
+|       3 | NEHA      | SQL    |    92 | PUNE    |
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI  |
+|       5 | SANYA     | SQL    |    85 | CHENNAI |
++---------+-----------+--------+-------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * STUD1 WHERE STUD_NAME REGXEB ='^A';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUD1 WHERE STUD_NAME REGXEB ='^A'' at line 1
+mysql> SELECT * STUD1 WHERE STUD_NAME REGXEB ='^A';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUD1 WHERE STUD_NAME REGXEB ='^A'' at line 1
+mysql>  SELECT * FROM STUD1 WHERE STUD_NAME regexp '^A';
++---------+-----------+--------+-------+--------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY   |
++---------+-----------+--------+-------+--------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI |
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI |
++---------+-----------+--------+-------+--------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE MARKS >= 80;
++---------+-----------+--------+-------+---------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY    |
++---------+-----------+--------+-------+---------+
+|       2 | RIYA      | PYTHON |    85 | DELHI   |
+|       3 | NEHA      | SQL    |    92 | PUNE    |
+|       5 | SANYA     | SQL    |    85 | CHENNAI |
++---------+-----------+--------+-------+---------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE MARKS LIMIT 3;
++---------+-----------+--------+-------+--------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY   |
++---------+-----------+--------+-------+--------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI |
+|       2 | RIYA      | PYTHON |    85 | DELHI  |
+|       3 | NEHA      | SQL    |    92 | PUNE   |
++---------+-----------+--------+-------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE MARKS LIMIT 3 OFFSET 2;
++---------+-----------+--------+-------+---------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY    |
++---------+-----------+--------+-------+---------+
+|       3 | NEHA      | SQL    |    92 | PUNE    |
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI  |
+|       5 | SANYA     | SQL    |    85 | CHENNAI |
++---------+-----------+--------+-------+---------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM STUD1;
++----------+
+| COUNT(*) |
++----------+
+|        5 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT AVG(MARKS) FROM STUD1;
++------------+
+| AVG(MARKS) |
++------------+
+|    81.0000 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE AVG(MARKS)<80;
+ERROR 1111 (HY000): Invalid use of group function
+mysql> SELECT * FROM STUD1 WHERE AVG(MARKS)<=80;
+ERROR 1111 (HY000): Invalid use of group function
+mysql> SELECT * FROM STUD1 WHERE AVG(MARKS) < = 80;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '= 80' at line 1
+mysql> SELECT * FROM STUD1 WHERE AVG(MARKS) < 80;
+ERROR 1111 (HY000): Invalid use of group function
+mysql> SELECT * FROM STUD1 WHERE AVG(MARKS) <= 80;
+ERROR 1111 (HY000): Invalid use of group function
+mysql> SELECT * FROM STUD1 WHERE AVG(MARKS) <= 80;
+ERROR 1111 (HY000): Invalid use of group function
+mysql>
+mysql> SELECT COURSE, AVG(MARKS) FROM STUD1 GROUP BY COURSE HAVING AVG(MARKS)>80;
++--------+------------+
+| COURSE | AVG(MARKS) |
++--------+------------+
+| SQL    |    85.0000 |
++--------+------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE CITY ='MUMBAI' OR CITY='PUNE';
++---------+-----------+--------+-------+--------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY   |
++---------+-----------+--------+-------+--------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI |
+|       3 | NEHA      | SQL    |    92 | PUNE   |
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI |
++---------+-----------+--------+-------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE MARKS BETWEEN 70 AND 90;
++---------+-----------+--------+-------+---------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY    |
++---------+-----------+--------+-------+---------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI  |
+|       2 | RIYA      | PYTHON |    85 | DELHI   |
+|       5 | SANYA     | SQL    |    85 | CHENNAI |
++---------+-----------+--------+-------+---------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE EMP2 (EMP_ID INT PRIMARY KEY, EMP_NAME VARCHAR(20),CITY VARCHAR(20));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> SELECT * FROM EMP2;
+Empty set (0.01 sec)
+
+mysql> CREATE TABLE STUDENT18 (STUD_ID INT PRIMARY KEY, STUD_NAME VARCHAR(20),CITY VARCHAR(20));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE STUD1 (STUD_ID INT PRIMARY KEY, STUD_NAME VARCHAR(20), COURSE VARCHAR(20), MARKS INT, CITY VARCHAR(20));
+ERROR 1050 (42S01): Table 'stud1' already exists
+mysql> SELECT UNIQUE CITY FROM STUD1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UNIQUE CITY FROM STUD1' at line 1
+mysql> CREATE TABLE TEST(MARKS INT CHECK(MARKS>=0));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SELECT CITY, COUNT(*) FROM STUD1 GROUP BY CITY;
++---------+----------+
+| CITY    | COUNT(*) |
++---------+----------+
+| MUMBAI  |        2 |
+| DELHI   |        1 |
+| PUNE    |        1 |
+| CHENNAI |        1 |
++---------+----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT CITY FROM STUD1;
++---------+
+| CITY    |
++---------+
+| MUMBAI  |
+| DELHI   |
+| PUNE    |
+| MUMBAI  |
+| CHENNAI |
++---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE STUD_NAME LIKE 'a%';
++---------+-----------+--------+-------+--------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY   |
++---------+-----------+--------+-------+--------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI |
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI |
++---------+-----------+--------+-------+--------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE STUD_NAME LIKE '%%';
++---------+-----------+--------+-------+---------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY    |
++---------+-----------+--------+-------+---------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI  |
+|       2 | RIYA      | PYTHON |    85 | DELHI   |
+|       3 | NEHA      | SQL    |    92 | PUNE    |
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI  |
+|       5 | SANYA     | SQL    |    85 | CHENNAI |
++---------+-----------+--------+-------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT CITY FROM customers;
+ERROR 1146 (42S02): Table 'seven.customers' doesn't exist
+mysql> SELECT DISTINCT CITY FROM STUD1;
++---------+
+| CITY    |
++---------+
+| MUMBAI  |
+| DELHI   |
+| PUNE    |
+| CHENNAI |
++---------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE STUD_NAME LIKE '%A%';
++---------+-----------+--------+-------+---------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY    |
++---------+-----------+--------+-------+---------+
+|       1 | AMAN      | SQL    |    78 | MUMBAI  |
+|       2 | RIYA      | PYTHON |    85 | DELHI   |
+|       3 | NEHA      | SQL    |    92 | PUNE    |
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI  |
+|       5 | SANYA     | SQL    |    85 | CHENNAI |
++---------+-----------+--------+-------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUD1 WHERE STUD_NAME LIKE '%U%';
++---------+-----------+--------+-------+--------+
+| STUD_ID | STUD_NAME | COURSE | MARKS | CITY   |
++---------+-----------+--------+-------+--------+
+|       4 | ARJUN     | PYTHON |    65 | MUMBAI |
++---------+-----------+--------+-------+--------+
+1 row in set (0.00 sec)
+
+mysql>
